@@ -9,19 +9,22 @@ A super simple FastAPI application that allows students to view and sign up for 
 
 ## Getting Started
 
-1. Install the dependencies:
+From the repository root, create a virtual environment and install the dependencies:
 
    ```
-   pip install fastapi uvicorn
+   uv venv --python 3.15 .venv
+   uv pip install --python .venv\Scripts\python.exe -r requirements.txt
    ```
 
-2. Run the application:
+In VS Code, select `.venv\Scripts\python.exe` with **Python: Select Interpreter**. Then run the application from the repository root:
 
    ```
-   python app.py
+   python -m uvicorn src.app:app --reload --reload-dir src
    ```
 
-3. Open your browser and go to:
+In VS Code, select **Launch Mergington WebApp** in Run and Debug and press **F5**. The app opens in your browser when the server is ready.
+
+Open your browser and go to:
    - API documentation: http://localhost:8000/docs
    - Alternative documentation: http://localhost:8000/redoc
 

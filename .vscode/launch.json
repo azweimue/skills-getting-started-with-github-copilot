@@ -11,8 +11,17 @@
       "module": "uvicorn",
       "args": [
         "src.app:app",
-        "--reload"
+        "--reload",
+        "--reload-dir",
+        "src"
       ],
+      "python": "${command:python.interpreterPath}",
+      "console": "integratedTerminal",
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Uvicorn running on (https?://[^\\s]+)",
+        "uriFormat": "%s/static/index.html"
+      },
       "jinja": true
     }
   ]
